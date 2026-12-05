@@ -416,7 +416,12 @@ def route_facts(cost: Any) -> dict[str, Any]:
 
 
 def _pct(value: float | None) -> str:
-    return "?" if value is None else f"{value * 100:.0f}%"
+    if value is None:
+        return "?"
+    pct = value * 100
+    if 0 < pct < 1:
+        return "<1%"
+    return f"{pct:.0f}%"
 
 
 def _short(symbol_id: str) -> str:

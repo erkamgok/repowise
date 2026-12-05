@@ -1801,7 +1801,10 @@ class _Ctx:
 
 
 def _pct(share: float) -> str:
-    return f"{round(share * 100)}%"
+    pct = share * 100
+    if 0 < pct < 1:
+        return "<1%"
+    return f"{round(pct)}%"
 
 
 def _fn(symbol: str) -> str:

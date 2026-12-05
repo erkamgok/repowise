@@ -11,6 +11,7 @@ from typing import Any
 
 import pytest
 
+from repowise.core.evidence import next_step as next_step_module
 from repowise.core.evidence.next_step import (
     eager_default_fact,
     explain,
@@ -1433,3 +1434,11 @@ def test_a_go_map_row_keeps_the_plain_map_step(inside: list[dict[str, Any]]) -> 
     assert step is not None and step.rule == "map_build"
     assert "builds and walks a map per call" in step.why
     assert step.next == "build the map once and reuse it, or look up the keys you need directly"
+
+
+@pytest.mark.parametrize(
+    ("share", "text"),
+    [(0.0, "0%"), (0.003, "<1%"), (0.0099, "<1%"), (0.01, "1%"), (0.5, "50%")],
+)
+def test_a_share_under_one_percent_reads_as_under_one_percent(share: float, text: str) -> None:
+    assert next_step_module._pct(share) == text
